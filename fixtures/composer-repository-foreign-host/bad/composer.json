@@ -1,0 +1,12 @@
+{
+  "name": "acme/booking-test",
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://git.example.invalid/acme/helpers"
+    }
+  ],
+  "require": {
+    "acme/helpers": "dev-main"
+  }
+}

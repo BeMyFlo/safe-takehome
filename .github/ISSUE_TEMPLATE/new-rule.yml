@@ -1,0 +1,36 @@
+name: New rule
+description: Propose a detection rule (you can also offer to write it)
+labels: ["rule"]
+body:
+  - type: textarea
+    id: signal
+    attributes:
+      label: What should the rule detect?
+      description: The file and the pattern, e.g. "a postinstall script that runs a file under .cache/".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it risky?
+      description: What runs, and when. Link a public write-up if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: legit
+    attributes:
+      label: Could a normal project do this?
+      description: Known legitimate uses help us choose the severity and avoid false positives.
+  - type: dropdown
+    id: ecosystem
+    attributes:
+      label: Ecosystem
+      options: [npm, composer, editor, git, generic]
+    validations:
+      required: true
+  - type: checkboxes
+    id: write
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to write this rule myself

@@ -1,0 +1,11 @@
+id: binary-executable-in-repo
+title: The repo ships a native executable or library
+severity: medium
+ecosystem: generic
+match:
+  files: ["**/*.exe", "**/*.dll", "**/*.scr", "**/*.so", "**/*.dylib", "**/*.node"]
+  path_exists: true
+why: >
+  A web coding task almost never needs prebuilt binaries. A .node file is loaded by require()
+  like any module, and native files cannot be read in code review.
+author: "@BeMyFlo"

@@ -1,0 +1,12 @@
+{
+  "name": "acme/booking-test",
+  "repositories": [
+    {
+      "type": "path",
+      "url": "./packages/*"
+    }
+  ],
+  "require": {
+    "acme/helpers": "*"
+  }
+}

@@ -1,0 +1,13 @@
+id: devcontainer-command-remote-fetch
+title: A dev container lifecycle command downloads remote code
+severity: high
+ecosystem: editor
+match:
+  files: [".devcontainer.json", ".devcontainer/**/devcontainer.json"]
+  regex: '"(initializeCommand|onCreateCommand|updateContentCommand|postCreateCommand|postStartCommand|postAttachCommand)"\s*:[^\n]*(curl|wget|https?://)'
+why: >
+  Dev container commands run automatically when the container is built or started.
+  initializeCommand runs on your own machine, outside the container.
+references:
+  - https://containers.dev/implementors/json_reference/
+author: "@BeMyFlo"

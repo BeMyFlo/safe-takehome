@@ -1,0 +1,14 @@
+id: npm-install-script-hidden-path
+title: An install script runs a file from a hidden folder
+severity: medium
+ecosystem: npm
+match:
+  files: ["package.json", "**/package.json"]
+  json_path: [scripts.preinstall, scripts.install, scripts.postinstall, scripts.prepare]
+  regex: '\b(node|sh|bash|php|python3?)\s+(\./)?\.[A-Za-z0-9_-]+/'
+why: >
+  Hiding the real install payload in a dot-folder such as .github/ or .cache/ keeps it out of
+  sight in file explorers and code review. Read that file before running install.
+references:
+  - https://docs.npmjs.com/cli/v10/using-npm/scripts
+author: "@BeMyFlo"

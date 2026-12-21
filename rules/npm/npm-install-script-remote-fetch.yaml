@@ -1,0 +1,16 @@
+id: npm-install-script-remote-fetch
+title: An install script downloads or evaluates remote code
+severity: high
+ecosystem: npm
+match:
+  files: ["package.json", "**/package.json"]
+  json_path: [scripts.preinstall, scripts.install, scripts.postinstall, scripts.prepare]
+  regex: '(curl|wget|Invoke-WebRequest|\biwr\b|node\s+-e|https?://)'
+  flags: i
+why: >
+  npm runs preinstall, install, postinstall and prepare automatically on "npm install",
+  and AI coding agents often run that command without asking. A coding test or demo project
+  rarely needs to fetch code from the network at this step.
+references:
+  - https://docs.npmjs.com/cli/v10/using-npm/scripts
+author: "@BeMyFlo"

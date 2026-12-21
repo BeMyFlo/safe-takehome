@@ -1,0 +1,30 @@
+name: Report a trap
+description: Tell us about a malicious repo, coding test or technique you have seen
+labels: ["report-trap"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. **Do not paste malware, real credentials, or anything that identifies a victim.** Describe the technique; a link to a public write-up is ideal. If the repo is still live, also report it to GitHub.
+  - type: textarea
+    id: technique
+    attributes:
+      label: What did the repo do?
+      description: Which file made code run, and when (install, opening the folder, running tests...).
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: How did it reach you?
+      description: e.g. recruiter on LinkedIn, freelance job, AI agent cloned it. No names needed.
+  - type: input
+    id: reference
+    attributes:
+      label: Public write-up (optional)
+  - type: checkboxes
+    id: write
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to write the rule for this

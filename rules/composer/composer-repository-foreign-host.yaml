@@ -1,0 +1,14 @@
+id: composer-repository-foreign-host
+title: composer.json pulls packages from a custom remote repository
+severity: medium
+ecosystem: composer
+match:
+  files: ["composer.json", "**/composer.json"]
+  json_path: repositories.*.url
+  regex: '^((https?|git|ssh)://(?!(repo\.)?packagist\.org)|git@)'
+why: >
+  A custom vcs or composer repository can serve any code under a familiar package name.
+  Local "path" repositories are not flagged.
+references:
+  - https://getcomposer.org/doc/05-repositories.md
+author: "@BeMyFlo"

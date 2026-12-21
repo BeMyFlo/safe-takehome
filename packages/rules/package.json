@@ -1,0 +1,23 @@
+{
+  "name": "@safe-takehome/rules",
+  "version": "0.1.0",
+  "description": "Tool-agnostic rules for spotting traps in an unfamiliar repo before anything runs: install hooks, editor auto-run tasks, odd registries, obfuscated code.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./validate": { "types": "./validate.d.ts", "default": "./validate.js" },
+    "./rules.json": "./dist/rules.json"
+  },
+  "files": ["index.js", "index.d.ts", "validate.js", "validate.d.ts", "dist/rules.json"],
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.6.0"
+  },
+  "keywords": ["security", "supply-chain", "scanner", "rules", "npm", "composer", "malware", "ai-agent"],
+  "repository": { "type": "git", "url": "git+https://github.com/BeMyFlo/safe-takehome.git", "directory": "packages/rules" }
+}

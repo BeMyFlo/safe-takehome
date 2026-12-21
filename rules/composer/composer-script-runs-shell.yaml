@@ -1,0 +1,22 @@
+id: composer-script-runs-shell
+title: A Composer install hook downloads code or runs a shell
+severity: high
+ecosystem: composer
+match:
+  files: ["composer.json", "**/composer.json"]
+  json_path:
+    - scripts.pre-install-cmd
+    - scripts.post-install-cmd
+    - scripts.pre-update-cmd
+    - scripts.post-update-cmd
+    - scripts.post-autoload-dump
+    - scripts.post-root-package-install
+    - scripts.post-create-project-cmd
+  regex: '(curl|wget|\bbash\b|\bsh\s+-c|base64_decode|https?://)'
+  flags: i
+why: >
+  Composer runs these event scripts automatically during "composer install" or "composer update".
+  The usual Laravel hooks call artisan or copy .env; downloading or piping to a shell is not normal.
+references:
+  - https://getcomposer.org/doc/articles/scripts.md
+author: "@BeMyFlo"

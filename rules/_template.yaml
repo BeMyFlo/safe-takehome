@@ -1,0 +1,23 @@
+# Copy this file to rules/<ecosystem>/<id>.yaml and fill it in.
+# Then add fixtures/<id>/bad/ (must trigger the rule) and fixtures/<id>/good/ (must not).
+# Fixtures must be harmless: use example.invalid for any URL, never paste a real payload.
+id: npm-example-rule-id
+title: One line, what the rule spots
+severity: medium          # high | medium | low
+ecosystem: npm            # npm | composer | editor | git | generic
+match:
+  files: ["package.json", "**/package.json"]
+  # Pick ONE way to match:
+  #   regex: '...'                       search each matching file
+  #   json_path: scripts.postinstall     look up a JSON value ('*' = any key); add regex to test it
+  #   path_exists: true                  the file existing is the signal
+  #   line_length: 5000                  lines at least this long
+  json_path: scripts.postinstall
+  regex: 'curl|wget'
+  flags: i
+why: >
+  Two or three sentences for the person reading the scan: why this is risky and what a normal
+  project would do instead.
+references:
+  - https://example.invalid/report-describing-this-technique
+author: "@your-github-handle"

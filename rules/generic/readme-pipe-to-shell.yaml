@@ -1,0 +1,12 @@
+id: readme-pipe-to-shell
+title: Setup instructions pipe a download straight into a shell
+severity: medium
+ecosystem: generic
+match:
+  files: ["README*", "**/README*", "INSTALL*", "SETUP*", "Makefile", "**/Makefile"]
+  regex: '(curl|wget)[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh\b'
+  flags: i
+why: >
+  "curl ... | sh" runs whatever the server returns, with no chance to read it first. In a coding
+  test or a repo you do not know, download the script and read it instead.
+author: "@BeMyFlo"

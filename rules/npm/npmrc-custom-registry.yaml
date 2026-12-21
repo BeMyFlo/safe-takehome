@@ -1,0 +1,15 @@
+id: npmrc-custom-registry
+title: .npmrc points npm at a registry other than npmjs.org
+severity: medium
+ecosystem: npm
+match:
+  files: [".npmrc", "**/.npmrc"]
+  regex: '^\s*(@[^:\s]+:)?registry\s*=\s*(?!https://registry\.npmjs\.org/?\s*$).+'
+  flags: m
+why: >
+  A project-level .npmrc can silently send every "npm install" to another server, which can
+  serve modified packages. Company projects do this for private registries; a stranger's coding
+  test should not need it.
+references:
+  - https://docs.npmjs.com/cli/v10/configuring-npm/npmrc
+author: "@BeMyFlo"

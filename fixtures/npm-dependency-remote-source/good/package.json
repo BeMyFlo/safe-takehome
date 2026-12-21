@@ -1,0 +1,9 @@
+{
+  "name": "shop-api",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.0"
+  }
+}

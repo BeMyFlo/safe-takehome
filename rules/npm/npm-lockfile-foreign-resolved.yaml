@@ -1,0 +1,14 @@
+id: npm-lockfile-foreign-resolved
+title: package-lock.json downloads a package from a non-registry host
+severity: medium
+ecosystem: npm
+match:
+  files: ["package-lock.json", "**/package-lock.json"]
+  json_path: packages.*.resolved
+  regex: '^(?!https://registry\.npmjs\.org/)'
+why: >
+  "npm ci" trusts the lockfile. A resolved URL on another host can swap a familiar package
+  name for different code while package.json looks normal.
+references:
+  - https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json
+author: "@BeMyFlo"

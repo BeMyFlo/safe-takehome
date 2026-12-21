@@ -1,0 +1,14 @@
+id: npm-dependency-remote-source
+title: A dependency is installed from a git or tarball URL
+severity: medium
+ecosystem: npm
+match:
+  files: ["package.json", "**/package.json"]
+  json_path: [dependencies.*, devDependencies.*, optionalDependencies.*]
+  regex: '^(git\+|git:|https?:|github:|gitlab:|bitbucket:)'
+why: >
+  Dependencies from a git repo or a URL skip the npm registry and its malware takedowns, and
+  their install scripts still run. Check who controls that URL.
+references:
+  - https://docs.npmjs.com/cli/v10/configuring-npm/package-json#git-urls-as-dependencies
+author: "@BeMyFlo"

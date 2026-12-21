@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability in safe-takehome
+    url: https://github.com/BeMyFlo/safe-takehome/security/advisories/new
+    about: Please report security issues privately.

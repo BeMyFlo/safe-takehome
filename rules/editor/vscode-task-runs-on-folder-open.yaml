@@ -1,0 +1,13 @@
+id: vscode-task-runs-on-folder-open
+title: A VS Code task runs automatically when the folder is opened
+severity: high
+ecosystem: editor
+match:
+  files: [".vscode/tasks.json", "**/.vscode/tasks.json"]
+  regex: '"runOn"\s*:\s*"folderOpen"'
+why: >
+  With runOn set to folderOpen, VS Code (and editors built on it, such as Cursor) runs the task
+  as soon as you trust and open the folder, before you run anything yourself.
+references:
+  - https://code.visualstudio.com/docs/editor/tasks#_run-behavior
+author: "@BeMyFlo"

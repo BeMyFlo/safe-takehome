@@ -1,0 +1,14 @@
+id: git-hook-remote-fetch
+title: A git hook downloads remote code
+severity: medium
+ecosystem: git
+match:
+  files: [".husky/**", ".githooks/**", ".git-hooks/**"]
+  regex: '(curl|wget|Invoke-WebRequest|https?://)'
+  flags: i
+why: >
+  Husky and similar tools install hooks during "npm install", so they run on your next commit
+  without another prompt. Hooks normally lint or test; they should not fetch code.
+references:
+  - https://typicode.github.io/husky/
+author: "@BeMyFlo"

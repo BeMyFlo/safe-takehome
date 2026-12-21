@@ -1,0 +1,23 @@
+id: js-very-long-line
+title: A JavaScript file has an extremely long line
+severity: low
+ecosystem: npm
+match:
+  files: ["**/*.js", "**/*.cjs", "**/*.mjs"]
+  exclude:
+    - "**/*.min.js"
+    - "**/dist/**"
+    - "**/build/**"
+    - "**/out/**"
+    - "**/.next/**"
+    - "**/.nuxt/**"
+    - "**/.output/**"
+    - "**/.svelte-kit/**"
+    - "**/.turbo/**"
+    - "**/coverage/**"
+    - "**/storybook-static/**"
+  line_length: 5000
+why: >
+  Hand-written source code does not have 5,000-character lines. Outside minified bundles, this
+  usually means packed or obfuscated code placed where reviewers will not scroll.
+author: "@BeMyFlo"

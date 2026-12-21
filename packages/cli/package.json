@@ -1,0 +1,29 @@
+{
+  "name": "safe-takehome",
+  "version": "0.1.0",
+  "description": "Scan an unfamiliar repo before you, or your AI agent, runs install.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "safe-takehome": "dist/cli.js" },
+  "main": "./dist/engine.js",
+  "types": "./dist/engine.d.ts",
+  "exports": {
+    ".": { "types": "./dist/engine.d.ts", "default": "./dist/engine.js" }
+  },
+  "files": ["dist"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@safe-takehome/rules": "0.1.0",
+    "picomatch": "^4.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/picomatch": "^3.0.1",
+    "typescript": "^5.7.0"
+  },
+  "keywords": ["security", "supply-chain", "scanner", "npm", "composer", "malware", "interview", "ai-agent", "claude-code"],
+  "repository": { "type": "git", "url": "git+https://github.com/BeMyFlo/safe-takehome.git", "directory": "packages/cli" }
+}

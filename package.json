@@ -1,0 +1,19 @@
+{
+  "name": "safe-takehome-monorepo",
+  "private": true,
+  "description": "Rule pack and CLI to scan an unfamiliar repo before you, or your AI agent, runs install.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/rules",
+    "packages/cli"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build -w @safe-takehome/rules && npm run build -w safe-takehome",
+    "test": "npm run build --silent && node scripts/test-rules.mjs",
+    "scan": "node packages/cli/dist/cli.js scan"
+  }
+}

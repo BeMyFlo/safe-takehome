@@ -1,0 +1,9 @@
+{
+  "name": "todo-challenge",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node index.js",
+    "postinstall": "node scripts/build-assets.js",
+    "prepare": "husky"
+  }
+}
