@@ -2,6 +2,11 @@
   "name": "fixture-typosquat",
   "private": true,
   "dependencies": {
-    "axois": "^1.0.0"
+    "axois": "0.0.0",
+    "crossenv": "0.0.0",
+    "rate-limit-flexible": "0.0.0"
+  },
+  "devDependencies": {
+    "react-router-dom.js": "0.0.0"
   }
 }
