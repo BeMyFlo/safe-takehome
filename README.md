@@ -83,7 +83,7 @@ Seen a trap in the wild? [Report it](../../issues/new?template=report-trap.yml),
 ## Development
 
 ```
-npm install
+npm ci --ignore-scripts     # install from the lockfile without running install scripts
 npm test                    # build, then run every rule against its fixtures
 npm test -- --rule <id>     # one rule
 npm run scan -- <dir>       # run the local CLI
