@@ -1,13 +1,17 @@
 id: npm-typosquat-dependency
-title: Tên gói npm trùng với tên dễ nhầm
+title: npm package name matches a documented typosquat
 severity: medium
 ecosystem: npm
+# Sources for the exact package names (not a comprehensive blocklist):
+# https://docs.socket.dev/docs/sample-malware-packages
+# https://socket.dev/blog/10-npm-typosquatted-packages-deploy-credential-harvester#indicators-of-compromise-iocs
+# https://checkmarx.com/zero-post/chainveil-a-malicious-npm-supply-chain-attack-by-successkey/
 match:
   files: ["package.json", "**/package.json"]
-  regex: '"(?:axois|expres|lodahs|reacct|cross-env\.js)"\s*:'
+  regex: '"(?:axois|babelcli|crossenv|deezcord\.js|dezcord\.js|dizcordjs|etherdjs|ethesjs|ethetsjs|lodahs|mongose|nodemonjs|rate-limit-flexible|rate-limits-flexible|react-router-dom\.js|typescriptjs|zustand\.js)"\s*:'
 why: >
-  Một khóa trong package.json trùng với danh sách ngắn các tên dễ nhầm với
-  axios, express, lodash, react hoặc cross-env. Đây là tín hiệu để kiểm tra,
-  không phải kết luận mã độc. Nếu tên xuất hiện trong mục phụ thuộc, hãy
-  đối chiếu với tài liệu chính thức của dự án trước khi cài đặt.
+  A key in package.json matches a publicly documented npm typosquat.
+  This is a name-only warning, not proof that a dependency was installed or
+  that the project is compromised. Check the dependency name against the
+  upstream project's documentation before installing.
 author: "@azzastk"
