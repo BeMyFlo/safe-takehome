@@ -9,7 +9,7 @@ Thanks for helping. Most contributions are a single detection rule, and you do n
 3. **Add fixtures:**
    - `fixtures/<id>/bad/`: the smallest files that should trigger the rule.
    - `fixtures/<id>/good/`: a realistic, normal project that should **not** trigger it. This is what keeps false positives down, so make it look like real code (for example, Laravel's default `composer.json` scripts).
-4. **Test:** `npm install`, then `npm test -- --rule <id>`.
+4. **Test from the `safe-takehome` repository root:** use Node.js 20 or later. Run `npm ci --ignore-scripts` to install dependencies from the lockfile without running install scripts, then `npm test -- --rule <id>`. Replace `<id>` with the rule ID.
 5. **Open a PR** using the template. A maintainer replies within 48 hours.
 
 The full format is in [docs/rule-format.md](docs/rule-format.md).
