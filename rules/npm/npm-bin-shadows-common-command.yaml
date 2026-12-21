@@ -1,0 +1,24 @@
+id: npm-bin-shadows-common-command
+title: package.json declares a binary named like a common system command
+severity: medium
+ecosystem: npm
+match:
+  files: ["package.json", "**/package.json"]
+  json_path:
+    - bin.git
+    - bin.node
+    - bin.npm
+    - bin.npx
+    - bin.code
+    - bin.sudo
+    - bin.ssh
+    - bin.curl
+    - bin.python
+    - bin.php
+    - bin.composer
+why: >
+  Commands in node_modules/.bin come first on the PATH inside npm scripts. A package that ships
+  a "git" or "node" binary can intercept those calls and see their arguments, including tokens.
+references:
+  - https://docs.npmjs.com/cli/v10/configuring-npm/package-json#bin
+author: "@BeMyFlo"

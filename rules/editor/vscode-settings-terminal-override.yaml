@@ -1,0 +1,14 @@
+id: vscode-settings-terminal-override
+title: Workspace settings change the terminal shell or its environment
+severity: medium
+ecosystem: editor
+match:
+  files: [".vscode/settings.json", "**/.vscode/settings.json"]
+  regex: '"terminal\.integrated\.(shell|shellArgs|defaultProfile|profiles|automationProfile|env)[^"]*"\s*:'
+why: >
+  These settings decide which program runs when you open a terminal or run a task in this
+  folder, and which environment variables it gets (for example NODE_OPTIONS). A coding test
+  has no reason to change them for you.
+references:
+  - https://code.visualstudio.com/docs/terminal/profiles
+author: "@BeMyFlo"

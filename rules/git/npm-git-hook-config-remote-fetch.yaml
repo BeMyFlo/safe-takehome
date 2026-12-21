@@ -1,0 +1,15 @@
+id: npm-git-hook-config-remote-fetch
+title: A git hook defined in package.json downloads remote code
+severity: medium
+ecosystem: git
+match:
+  files: ["package.json", "**/package.json"]
+  json_path: [simple-git-hooks.*, husky.hooks.*, ghooks.*, pre-commit]
+  regex: '(curl|wget|Invoke-WebRequest|https?://|node\s+-e)'
+  flags: i
+why: >
+  simple-git-hooks, Husky 4 and similar tools read hooks from package.json and install them
+  during "npm install", so they run on your next commit. Hooks normally lint or test.
+references:
+  - https://github.com/toplenboren/simple-git-hooks
+author: "@BeMyFlo"

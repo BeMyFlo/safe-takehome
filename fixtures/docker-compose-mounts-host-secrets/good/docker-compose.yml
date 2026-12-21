@@ -1,0 +1,15 @@
+services:
+  app:
+    image: node:20
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - node_modules:/app/node_modules
+    command: npm start
+  db:
+    image: mysql:8
+    volumes:
+      - db-data:/var/lib/mysql
+volumes:
+  node_modules:
+  db-data:

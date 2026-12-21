@@ -1,0 +1,8 @@
+services:
+  app:
+    image: node:20
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - ~/.ssh:/root/.ssh:ro
+    command: npm start

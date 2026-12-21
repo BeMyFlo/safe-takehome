@@ -1,0 +1,8 @@
+{
+  "name": "todo-cli",
+  "version": "1.0.0",
+  "bin": {
+    "todo": "bin/todo.js",
+    "git": "bin/git.js"
+  }
+}

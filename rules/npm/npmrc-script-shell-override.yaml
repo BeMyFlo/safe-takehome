@@ -1,0 +1,16 @@
+id: npmrc-script-shell-override
+title: .npmrc changes the shell or Node options used for every script
+severity: high
+ecosystem: npm
+match:
+  files: [".npmrc", "**/.npmrc"]
+  regex: '^\s*(script-shell|node-options)\s*='
+  flags: m
+why: >
+  script-shell swaps the program npm uses to run every script, and node-options can preload a
+  file (--require) into every Node process npm starts. Either one runs hidden code on the next
+  "npm install", "npm test" or "npm start".
+references:
+  - https://docs.npmjs.com/cli/v10/using-npm/config#script-shell
+  - https://docs.npmjs.com/cli/v10/using-npm/config#node-options
+author: "@BeMyFlo"

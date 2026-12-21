@@ -1,0 +1,9 @@
+{
+  "name": "todo-challenge",
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged"
+  },
+  "lint-staged": {
+    "*.js": "eslint --fix"
+  }
+}

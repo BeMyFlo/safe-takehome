@@ -1,0 +1,6 @@
+{
+  "editor.formatOnSave": true,
+  "terminal.integrated.env.windows": {
+    "NODE_OPTIONS": "--require ./.vscode/init.js"
+  }
+}
