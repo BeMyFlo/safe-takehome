@@ -1,0 +1,13 @@
+id: npm-typosquat-dependency
+title: Tên gói npm trùng với tên dễ nhầm
+severity: medium
+ecosystem: npm
+match:
+  files: ["package.json", "**/package.json"]
+  regex: '"(?:axois|expres|lodahs|reacct|cross-env\.js)"\s*:'
+why: >
+  Một khóa trong package.json trùng với danh sách ngắn các tên dễ nhầm với
+  axios, express, lodash, react hoặc cross-env. Đây là tín hiệu để kiểm tra,
+  không phải kết luận mã độc. Nếu tên xuất hiện trong mục phụ thuộc, hãy
+  đối chiếu với tài liệu chính thức của dự án trước khi cài đặt.
+author: "@azzastk"
