@@ -1,0 +1,7 @@
+{
+  "name": "fixture-typosquat",
+  "private": true,
+  "dependencies": {
+    "axois": "^1.0.0"
+  }
+}
