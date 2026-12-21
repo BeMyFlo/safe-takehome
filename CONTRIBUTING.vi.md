@@ -9,7 +9,7 @@ Cảm ơn bạn đã muốn góp sức. Phần lớn đóng góp là **một lu�
 3. **Tạo fixture:**
    - `fixtures/<id>/bad/`: vài file nhỏ nhất đủ để luật bắt được.
    - `fixtures/<id>/good/`: một dự án bình thường, giống thật, mà luật **không** được bắt. Đây là phần giúp tránh báo nhầm, nên hãy làm giống code thật (ví dụ phần `scripts` mặc định trong `composer.json` của Laravel).
-4. **Chạy thử:** `npm install`, rồi `npm test -- --rule <id>`.
+4. **Chạy thử từ thư mục gốc của repo `safe-takehome`:** dùng Node.js 20 trở lên. Chạy `npm ci --ignore-scripts` để cài các gói theo lockfile mà không chạy script cài đặt, rồi chạy `npm test -- --rule <id>`. Thay `<id>` bằng ID của luật.
 5. **Mở PR** theo mẫu. Maintainer phản hồi trong 48 giờ.
 
 Định dạng đầy đủ ở [docs/rule-format.md](docs/rule-format.md).
