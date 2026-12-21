@@ -1,0 +1,17 @@
+id: npm-typosquat-dependency
+title: npm package name matches a documented typosquat
+severity: medium
+ecosystem: npm
+# Sources for the exact package names (not a comprehensive blocklist):
+# https://docs.socket.dev/docs/sample-malware-packages
+# https://socket.dev/blog/10-npm-typosquatted-packages-deploy-credential-harvester#indicators-of-compromise-iocs
+# https://checkmarx.com/zero-post/chainveil-a-malicious-npm-supply-chain-attack-by-successkey/
+match:
+  files: ["package.json", "**/package.json"]
+  regex: '"(?:axois|babelcli|crossenv|deezcord\.js|dezcord\.js|dizcordjs|etherdjs|ethesjs|ethetsjs|lodahs|mongose|nodemonjs|rate-limit-flexible|rate-limits-flexible|react-router-dom\.js|typescriptjs|zustand\.js)"\s*:'
+why: >
+  A key in package.json matches a publicly documented npm typosquat.
+  This is a name-only warning, not proof that a dependency was installed or
+  that the project is compromised. Check the dependency name against the
+  upstream project's documentation before installing.
+author: "@azzastk"
